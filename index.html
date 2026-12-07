@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primelife Select | คัดสรรของดีมีคุณภาพ รีวิวจริงพร้อมพิกัด Shopee</title>
+  <meta name="description" content="Primelife Select คัดสรรสินค้าไลฟ์สไตล์ ของใช้ในบ้าน และไอทีคุณภาพดี พร้อมบทความรีวิวและพิกัด Shopee Affiliate" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #ee4d2d;
+      --primary-hover: #d73211;
+      --accent: #0f172a;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ee4d2d, #ff7337);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn-dashboard {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text) !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem;
+    }
+    .hero {
+      max-width: 1120px;
+      margin: 28px auto 12px;
+      padding: 0 20px;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 40px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-box h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero-box p {
+      color: #cbd5e1;
+      max-width: 580px;
+      font-size: 1rem;
+    }
+    .controls {
+      max-width: 1120px;
+      margin: 24px auto 20px;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .search-box {
+      flex: 1;
+      max-width: 300px;
+      min-width: 220px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .grid {
+      max-width: 1120px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .badge {
+      background: #fff1f2;
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-shopee {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-shopee:hover { background: var(--primary-hover); }
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">PL</span>
+        <span>Primelife Select</span>
+      </a>
+      <div class="nav-links">
+        <a href="#catalog">รีวิวสินค้า</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="dashboard.html" class="btn-dashboard">Admin Dashboard</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <h1>คัดของดี ใช้จริง คุ้มทุกบาท<br />สำหรับชีวิตที่สมาร์ทขึ้น</h1>
+        <p>รวมบทความรีวิวสินค้าไลฟ์สไตล์ ของใช้ในบ้าน และไอทีจากเพจ Primelife Select พร้อมพิกัดร้านแท้บน Shopee</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" id="catalog">
+    <div class="cats" id="categoryFilters">
+      <button class="cat-btn active" data-cat="all">ทั้งหมด</button>
+    </div>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="ค้นหาสินค้าหรือรหัส (เช่น PL-001)..." />
+    </div>
+  </section>
+
+  <main class="grid" id="postsGrid">
+    <div class="empty">กำลังโหลดรายการรีวิว...</div>
+  </main>
+
+  <footer>
+    <p>© 2026 Primelife Select • เว็บไซต์นี้มีลิงก์แนะนำสินค้า (Shopee Affiliate) เพื่อสนับสนุนการทำคอนเทนต์</p>
+  </footer>
+
+  <script>
+    let allPosts = [];
+    let currentCategory = 'all';
+
+    function withSubId(url, id) {
+      const sep = url.includes('?') ? '&' : '?';
+      return `${url}${sep}sub_id1=web&sub_id2=${encodeURIComponent(id)}`;
+    }
+
+    function renderCategories(posts) {
+      const container = document.getElementById('categoryFilters');
+      const categories = [...new Set(posts.map(p => p.category).filter(Boolean))];
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-btn';
+        btn.dataset.cat = cat;
+        btn.textContent = cat;
+        container.appendChild(btn);
+      });
+
+      container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        container.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderPosts();
+      });
+    }
+
+    function renderPosts() {
+      const grid = document.getElementById('postsGrid');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = allPosts.filter(p => {
+        const matchCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">ไม่พบสินค้าที่ค้นหา</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(post => `
+        <article class="card">
+          <img class="card-img" src="${post.imageUrl}" alt="${post.title}" loading="lazy" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge">${post.category}</span>
+              <span>รหัส ${post.id}</span>
+            </div>
+            <h2 class="card-title">${post.title}</h2>
+            <p class="card-summary">${post.summary}</p>
+            <div class="card-price">฿${Number(post.price).toLocaleString('th-TH')}</div>
+            <div class="card-actions">
+              <a class="btn btn-outline" href="posts/${post.slug}.html">อ่านรีวิว</a>
+              <a class="btn btn-shopee" href="${withSubId(post.affiliateUrl, post.id)}" target="_blank" rel="noopener sponsored">พิกัด Shopee</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('data/posts.json?v=' + Date.now());
+        allPosts = await res.json();
+        renderCategories(allPosts);
+        renderPosts();
+      } catch (err) {
+        document.getElementById('postsGrid').innerHTML =
+          '<div class="empty">ไม่สามารถโหลดข้อมูลได้ (หากเปิดไฟล์ตรง ๆ กรุณาเปิดผ่าน GitHub Pages หรือ Local Server)</div>';
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderPosts);
+    init();
+  </script>
+</body>
+</html>
