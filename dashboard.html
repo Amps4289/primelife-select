@@ -383,7 +383,28 @@
     }
 
     function copyText(text) {
-      navigator.clipboard.writeText(text).then(() => showToast('คัดลอกข้อความลงคลิปบอร์ดแล้ว!'));
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('คัดลอกข้อความลงคลิปบอร์ดแล้ว!'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกข้อความลงคลิปบอร์ดแล้ว!');
+      } finally {
+        document.body.removeChild(ta);
+      }
     }
 
     // Analytics & CSV
@@ -546,8 +567,8 @@
 
         window._fbCommentTemplates = [];
 
-        window.updateProductShopeeLink = function(idx, productId, rawUrl) {
-          const clean = rawUrl.trim();
+        window.updateProductShopeeLink = function(idx, productId, rawUrl, notify) {
+          const clean = String(rawUrl || '').trim();
           try {
             if (clean) localStorage.setItem('pl_shopee_' + productId, clean);
             else localStorage.removeItem('pl_shopee_' + productId);
@@ -565,6 +586,16 @@
           const sep = baseUrl.includes('?') ? '&' : '?';
           const tracked = `${baseUrl}${sep}sub_id1=fb&sub_id2=${encodeURIComponent(productId)}`;
           el.textContent = tpl.prefix + tracked;
+          if (notify) showToast('อัปเดตลิงก์ Shopee ในคอมเมนต์แล้ว!');
+        };
+
+        window.copyFirstComment = function(idx, productId) {
+          const input = document.getElementById('shopee-url-' + idx);
+          if (input) {
+            window.updateProductShopeeLink(idx, productId, input.value, false);
+          }
+          const el = document.getElementById('fbc-' + idx);
+          if (el) copyText(el.textContent);
         };
 
         document.getElementById('publishedList').innerHTML = posts.map((post, idx) => {
@@ -573,7 +604,7 @@
           const fbArticle = s.facebookArticle || s.facebookPost || '';
           const fbHashtags = s.facebookHashtags || '';
           const rawComment = s.facebookFirstComment || '';
-          const urlMatch = rawComment.match(/https?:\/\/\S+$/);
+          const urlMatch = rawComment.match(/https?:\/\/\S+/);
           const prefix = urlMatch ? rawComment.slice(0, urlMatch.index) : (rawComment ? rawComment + '\n\n' : '');
           const defaultUrl = (post.affiliateUrl || '').trim();
           let savedUrl = defaultUrl;
@@ -602,7 +633,8 @@
             </div>
             <div class="shopee-bar">
               <label for="shopee-url-${idx}">🛒 ลิงก์ Shopee Affiliate:</label>
-              <input type="url" id="shopee-url-${idx}" value="${escapeHtml(savedUrl)}" placeholder="วางลิงก์ Shopee Affiliate ของคุณที่นี่..." oninput="updateProductShopeeLink(${idx}, '${escapeHtml(post.id)}', this.value)" />
+              <input type="url" id="shopee-url-${idx}" value="${escapeHtml(savedUrl)}" placeholder="วางลิงก์ Shopee Affiliate ของคุณที่นี่..." oninput="updateProductShopeeLink(${idx}, '${escapeHtml(post.id)}', this.value)" onchange="updateProductShopeeLink(${idx}, '${escapeHtml(post.id)}', this.value)" onpaste="setTimeout(() => updateProductShopeeLink(${idx}, '${escapeHtml(post.id)}', this.value), 0)" />
+              <button class="btn btn-sm btn-primary" onclick="updateProductShopeeLink(${idx}, '${escapeHtml(post.id)}', document.getElementById('shopee-url-${idx}').value, true)">อัปเดตลิงก์</button>
             </div>
             <div class="copy-grid">
               <div class="copy-box">
@@ -623,7 +655,7 @@
               <div class="copy-box">
                 <strong style="font-size:0.84rem;">💬 คอมเมนต์แรก FB (ลิงก์ Shopee)</strong>
                 <pre id="fbc-${idx}">${escapeHtml(initialComment)}</pre>
-                <button class="btn btn-sm" onclick="copyText(document.getElementById('fbc-${idx}').textContent)">คัดลอกคอมเมนต์แรก</button>
+                <button class="btn btn-sm" onclick="copyFirstComment(${idx}, '${escapeHtml(post.id)}')">คัดลอกคอมเมนต์แรก</button>
               </div>
               <div class="copy-box">
                 <strong style="font-size:0.84rem;">📸 Instagram Caption</strong>
