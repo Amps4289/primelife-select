@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}} | Primelife Select</title>
+  <meta name="description" content="{{SUMMARY}}" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{SUMMARY}}" />
+  <meta property="og:image" content="{{IMAGE_URL}}" />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.75;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 20px;
+    }
+    .topbar a {
+      max-width: 780px;
+      margin: 0 auto;
+      display: block;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    article {
+      max-width: 780px;
+      margin: 28px auto 60px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+    }
+    .content {
+      padding: 28px;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .pros {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+    .pros h3 { margin-top: 0; color: #166534; font-size: 1rem; }
+    .pros ul { margin: 8px 0 0; padding-left: 20px; }
+    .cta-box {
+      margin-top: 28px;
+      padding: 22px;
+      border-radius: 16px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .price { font-size: 1.3rem; font-weight: 700; color: #ee4d2d; }
+    .btn-buy {
+      background: #ee4d2d;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .btn-buy:hover { background: #d73211; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../index.html">← กลับหน้าหลัก Primelife Select</a>
+  </div>
+  <article>
+    <img class="hero-img" src="{{IMAGE_URL}}" alt="{{TITLE}}" />
+    <div class="content">
+      <div class="meta">{{CATEGORY}} • รหัสสินค้า {{ID}} • อัปเดต {{PUBLISHED_AT}}</div>
+      <h1>{{TITLE}}</h1>
+      <p>{{SUMMARY}}</p>
+      <div class="pros">
+        <h3>จุดเด่นที่ Primelife Select แนะนำ</h3>
+        <ul>{{PROS_LIST}}</ul>
+      </div>
+      <div class="article-body">{{ARTICLE_HTML}}</div>
+      <div class="cta-box">
+        <div>
+          <div style="font-size:0.85rem;color:#64748b;">ราคาโดยประมาณ</div>
+          <div class="price">฿{{PRICE}}</div>
+        </div>
+        <a class="btn-buy" href="{{AFFILIATE_URL}}" target="_blank" rel="noopener sponsored">เช็กราคา &amp; สั่งซื้อบน Shopee</a>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

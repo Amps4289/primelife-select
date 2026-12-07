@@ -1,0 +1,35 @@
+[
+  {
+    "id": "PL-001",
+    "slug": "smart-air-purifier-hepa13",
+    "name": "เครื่องฟอกอากาศอัจฉริยะ HEPA 13 รุ่น Compact Pro",
+    "category": "ของใช้ในบ้าน",
+    "price": 1890,
+    "highlights": "กรองฝุ่น PM2.5 ได้ 99.97%, เสียงเงียบ 24dB เหมาะกับห้องนอน, คุมผ่านแอปได้, ประหยัดไฟ",
+    "affiliateUrl": "https://shope.ee/example-pl001",
+    "imageUrl": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&q=80",
+    "status": "published"
+  },
+  {
+    "id": "PL-002",
+    "slug": "wireless-desk-lamp-bar",
+    "name": "โคมไฟติดหน้าจอคอมถนอมสายตา แบบไร้สาย",
+    "category": "ไอที & โต๊ะทำงาน",
+    "price": 690,
+    "highlights": "ลดแสงสะท้อนหน้าจอ, ปรับอุณหภูมิสีได้ 3 ระดับ, มีรีโมตหมุนไร้สายบนโต๊ะ, ประหยัดพื้นที่",
+    "affiliateUrl": "https://shope.ee/example-pl002",
+    "imageUrl": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=900&q=80",
+    "status": "published"
+  },
+  {
+    "id": "PL-003",
+    "slug": "portable-espresso-maker",
+    "name": "เครื่องชงกาแฟพกพา 20 Bar ชาร์จ USB-C",
+    "category": "ไลฟ์สไตล์",
+    "price": 1290,
+    "highlights": "ใช้ได้ทั้งกาแฟแคปซูลและผงกาแฟ, แรงดัน 20 บาร์ได้ครีม่าสวย, พกไปแคมป์ปิ้งหรือออฟฟิศได้",
+    "affiliateUrl": "https://shope.ee/example-pl003",
+    "imageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
+    "status": "pending"
+  }
+]

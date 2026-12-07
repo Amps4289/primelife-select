@@ -1,0 +1,39 @@
+name: Auto Generate & Publish Primelife Select
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/products.json'
+      - 'posts/template.html'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate AI content and HTML pages
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node scripts/generate-content.mjs
+
+      - name: Commit and push updated content
+        run: |
+          git config user.name "Primelife Automation Bot"
+          git config user.email "bot@primelife-select.local"
+          git add data/products.json data/posts.json posts/*.html
+          git diff --staged --quiet || git commit -m "chore: auto-publish new Primelife Select content"
+          git push
