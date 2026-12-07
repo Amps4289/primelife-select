@@ -109,7 +109,10 @@
     }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-dark { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .btn-fb { background: #1877f2; color: #fff; border-color: #1877f2; }
+    .btn-fb:hover { background: #166fe5; }
     .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .queue-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -498,44 +501,79 @@
             `).join('')
           : '<p style="color:var(--muted);font-size:0.9rem;">ไม่มีสินค้าค้างรัน AI</p>';
 
-        document.getElementById('publishedList').innerHTML = posts.map((post, idx) => `
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
+        window.copyFacebookAll = function(idx) {
+          const cap = document.getElementById('fb-cap-' + idx)?.textContent.trim() || '';
+          const art = document.getElementById('fb-art-' + idx)?.textContent.trim() || '';
+          const tag = document.getElementById('fb-tag-' + idx)?.textContent.trim() || '';
+          const full = [cap, art, tag].filter(Boolean).join('\n\n');
+          copyText(full);
+          showToast('คัดลอกโพสต์ Facebook ทั้งหมดแล้ว พร้อมวาง!');
+        };
+
+        document.getElementById('publishedList').innerHTML = posts.map((post, idx) => {
+          const s = post.social || {};
+          const fbCaption = s.facebookCaption || '';
+          const fbArticle = s.facebookArticle || s.facebookPost || '';
+          const fbHashtags = s.facebookHashtags || '';
+          return `
           <div class="queue-item">
             <div class="queue-head">
               <div>
-                <strong>${post.id} — ${post.title}</strong>
-                <div style="font-size:0.82rem;color:var(--muted);">${post.category} • ฿${Number(post.price).toLocaleString()}</div>
+                <strong>${escapeHtml(post.id)} — ${escapeHtml(post.title)}</strong>
+                <div style="font-size:0.82rem;color:var(--muted);">${escapeHtml(post.category)} • ฿${Number(post.price).toLocaleString()}</div>
               </div>
-              <span class="pill pill-published">Published</span>
+              <div class="queue-actions">
+                <button class="btn btn-sm btn-fb" onclick="copyFacebookAll(${idx})">📘 คัดลอกทั้งหมดไปวาง Facebook</button>
+                <span class="pill pill-published">Published</span>
+              </div>
             </div>
             <div class="copy-grid">
               <div class="copy-box">
-                <strong style="font-size:0.84rem;">📘 Facebook Post</strong>
-                <pre id="fb-${idx}">${post.social?.facebookPost || ''}</pre>
-                <button class="btn btn-sm" onclick="copyText(document.getElementById('fb-${idx}').textContent)">คัดลอกโพสต์ FB</button>
+                <strong style="font-size:0.84rem;">✨ Caption เปิดโพสต์ FB</strong>
+                <pre id="fb-cap-${idx}">${escapeHtml(fbCaption)}</pre>
+                <button class="btn btn-sm" onclick="copyText(document.getElementById('fb-cap-${idx}').textContent)">คัดลอก Caption</button>
+              </div>
+              <div class="copy-box">
+                <strong style="font-size:0.84rem;">📘 บทความพร้อมโพสต์ FB</strong>
+                <pre id="fb-art-${idx}">${escapeHtml(fbArticle)}</pre>
+                <button class="btn btn-sm" onclick="copyText(document.getElementById('fb-art-${idx}').textContent)">คัดลอกบทความ FB</button>
+              </div>
+              <div class="copy-box">
+                <strong style="font-size:0.84rem;">#️⃣ Hashtag</strong>
+                <pre id="fb-tag-${idx}">${escapeHtml(fbHashtags)}</pre>
+                <button class="btn btn-sm" onclick="copyText(document.getElementById('fb-tag-${idx}').textContent)">คัดลอก Hashtag</button>
               </div>
               <div class="copy-box">
                 <strong style="font-size:0.84rem;">💬 คอมเมนต์แรก FB (ลิงก์ Shopee)</strong>
-                <pre id="fbc-${idx}">${post.social?.facebookFirstComment || ''}</pre>
+                <pre id="fbc-${idx}">${escapeHtml(s.facebookFirstComment || '')}</pre>
                 <button class="btn btn-sm" onclick="copyText(document.getElementById('fbc-${idx}').textContent)">คัดลอกคอมเมนต์แรก</button>
               </div>
               <div class="copy-box">
                 <strong style="font-size:0.84rem;">📸 Instagram Caption</strong>
-                <pre id="ig-${idx}">${post.social?.instagramCaption || ''}</pre>
+                <pre id="ig-${idx}">${escapeHtml(s.instagramCaption || '')}</pre>
                 <button class="btn btn-sm" onclick="copyText(document.getElementById('ig-${idx}').textContent)">คัดลอกแคปชัน IG</button>
               </div>
               <div class="copy-box">
                 <strong style="font-size:0.84rem;">🎵 TikTok 30s Script</strong>
-                <pre id="tt-${idx}">${post.social?.tiktokScript || ''}</pre>
+                <pre id="tt-${idx}">${escapeHtml(s.tiktokScript || '')}</pre>
                 <button class="btn btn-sm" onclick="copyText(document.getElementById('tt-${idx}').textContent)">คัดลอกสคริปต์ TikTok</button>
               </div>
               <div class="copy-box">
                 <strong style="font-size:0.84rem;">🎬 Google Flow Video Prompt</strong>
-                <pre id="gf-${idx}">${post.social?.googleFlowPrompt || ''}</pre>
+                <pre id="gf-${idx}">${escapeHtml(s.googleFlowPrompt || '')}</pre>
                 <button class="btn btn-sm btn-dark" onclick="copyText(document.getElementById('gf-${idx}').textContent)">คัดลอก Prompt Google Flow</button>
               </div>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       } catch (e) {
         document.getElementById('pendingList').textContent = 'โหลดข้อมูลไม่ได้ (กรุณาเปิดผ่าน GitHub Pages หรือ Local Server)';
       }
