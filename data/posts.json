@@ -23,7 +23,7 @@
       "facebookFirstComment": "สำหรับใครที่กำลังมองหาโลชั่นเวชสำอางสำหรับดูแลผิวกาย Eucerin Spotless Brightening Skin Tone Perfecting Body Lotion (แพ็กเกจหลอดใหม่ สูตรเดิม) เป็นอีกตัวเลือกที่น่าสนใจมากค่ะ\n\n- มี Patented Thiamidol ช่วยดูแลปัญหาจุดด่างดำและช่วยให้สีผิวดูสม่ำเสมอขึ้น\n- ผสาน Licochalcone A และ Hyaluron ช่วยปลอบประโลมผิวพร้อมเติมความชุ่มชื้นให้ผิวดูอิ่มน้ำ\n- แพ็กเกจแบบหลอดบีบใช้งานง่าย พกพาสะดวก\n\nคำแนะนำเพิ่มเติม: ควรทาบำรุงผิวกายเป็นประจำทุกวัน และใช้ควบคู่กับการทากันแดดผิวกายในช่วงกลางวันเพื่อผลลัพธ์การดูแลผิวที่ดีนะคะ หากเกิดอาการระคายเคืองควรหยุดใช้และปรึกษาแพทย์หรือเภสัชกรค่ะ\n\nเช็กราคาล่าสุดและรายละเอียดเพิ่มเติมได้ที่นี่เลยนะคะ: https://shope.ee/example-pl004?sub_id1=fb&sub_id2=PL-004",
       "instagramCaption": "กู้ผิวหมองคล้ำและรอยดำให้สีผิวดูสม่ำเสมอขึ้น ด้วย Eucerin Spotless Brightening Body Lotion หลอดใหม่ 🧴💖\n\nสูตรเดิมเพิ่มเติมคือหลอดบีบใช้ง่าย พกพาสะดวก มีทั้ง Thiamidol + Licochalcone A + Hyaluron ดูแลผิวครบในหลอดเดียว\n\n📌 เช็กพิกัดร้านแท้ที่ลิงก์หน้าโปรไฟล์ รหัส PL-004\n\n#PrimelifeSelect #EucerinThailand #SpotlessBrightening #โลชั่นผิวใส #ดูแลผิวกาย",
       "tiktokScript": "[0-3 วิ Hook] แขนคล้ำกว่าตัว มีรอยยุงกัดจางช้า ลองดูโลชั่นเวชสำอางตัวนี้ครับ\n[3-15 วิ ปัญหา+สินค้า] หลายคนใช้โลชั่นไวท์เทนนิ่งแล้วผิวแห้ง แต่ Eucerin Spotless Brightening Body Lotion หลอดใหม่ตัวนี้ สูตรเดิมที่เน้นทั้งลดจุดด่างดำและเติมความชุ่มชื้น\n[15-25 วิ จุดเด่น] จุดเด่นคือสาร Thiamidol เอกสิทธิ์ของ Eucerin ช่วยให้สีผิวดูสม่ำเสมอขึ้น บวกกับ Hyaluron ให้ผิวนุ่มชุ่มชื้น แถมแพ็กเกจหลอดใหม่บีบใช้ได้คุ้มสุดๆ\n[25-30 วิ CTA] ใครอยากได้พิกัดร้านแท้ กดลิงก์หน้าโปรไฟล์ รหัส PL-004 ได้เลยครับ!",
-      "googleFlowPrompt": "A cinematic 4K skincare commercial video featuring a clean white-and-rose-gold Eucerin Spotless Brightening Body Lotion tube standing on a minimalist travertine stone tray next to soft morning sunlight and gentle water ripples, aesthetic bright bathroom vanity lighting, smooth slow-motion orbit camera movement, crisp editorial beauty mood."
+      "googleFlowPrompt": "[Model: Omni 1.2 Flash | Aspect Ratio: 9:16 Vertical | Resolution: 360p] A vertical 9:16 skincare commercial video featuring a clean white-and-rose-gold Eucerin Spotless Brightening Body Lotion tube standing upright on a minimalist travertine stone tray next to soft morning sunlight and gentle water ripples, aesthetic bright bathroom vanity lighting, smooth slow-motion upward tilt camera movement, crisp editorial beauty mood."
     }
   },
   {
@@ -50,7 +50,7 @@
       "facebookFirstComment": "เช็กราคาล่าสุดและสั่งซื้อได้ที่นี่ 👉 https://shope.ee/example-pl001?sub_id1=fb&sub_id2=PL-001",
       "instagramCaption": "อากาศสะอาดหลับสบายขึ้น ด้วยเครื่องฟอกอากาศ HEPA 13 เสียงเงียบ 24dB 🌬️ พิกัดลิงก์หน้าโปรไฟล์ รหัส PL-001 #PrimelifeSelect #เครื่องฟอกอากาศ",
       "tiktokScript": "[0-3 วิ Hook] ห้องนอนฝุ่นเยอะ ตื่นมาคัดจมูกทุกเช้าแก้ยังไงดี?\n[3-15 วิ ปัญหา+สินค้า] ลองวางเครื่องฟอกอากาศ HEPA 13 ตัวนี้ไว้ข้างเตียง\n[15-25 วิ จุดเด่น] เสียงเงียบมาก 24dB คุมผ่านแอปได้ ประหยัดไฟสุดๆ\n[25-30 วิ CTA] พิกัดรหัส PL-001 ที่ลิงก์หน้าโปรไฟล์ครับ",
-      "googleFlowPrompt": "A 4K lifestyle video of a sleek compact white air purifier operating quietly in a cozy modern minimalist bedroom at sunrise, soft warm sunlight, gentle sheer curtains moving, smooth camera pan."
+      "googleFlowPrompt": "[Model: Omni 1.2 Flash | Aspect Ratio: 9:16 Vertical | Resolution: 360p] A vertical 9:16 lifestyle video of a sleek compact white air purifier operating quietly beside a cozy modern minimalist bed at sunrise, soft warm sunlight, gentle sheer curtains moving, smooth vertical pan."
     }
   },
   {
@@ -77,7 +77,7 @@
       "facebookFirstComment": "พิกัดโคมไฟติดจอคอมไร้สาย 👉 https://shope.ee/example-pl002?sub_id1=fb&sub_id2=PL-002",
       "instagramCaption": "โต๊ะทำงานดูโปรขึ้นทันที แค่ติด Screen Bar ไร้สาย ถนอมสายตาสุดๆ 💻✨ พิกัดลิงก์หน้าโปรไฟล์ รหัส PL-002 #PrimelifeSelect #จัดโต๊ะคอม",
       "tiktokScript": "[0-3 วิ Hook] ทำงานกลางคืนแล้วแสบตา ลองเปลี่ยนมาใช้ไฟติดจอคอมตัวนี้\n[3-15 วิ ปัญหา+สินค้า] ไม่กินที่โต๊ะ ไม่สะท้อนหน้าจอเลย\n[15-25 วิ จุดเด่น] มีรีโมตหมุนไร้สาย ปรับไฟได้ 3 สีในงบไม่ถึงเจ็ดร้อย\n[25-30 วิ CTA] เช็กพิกัดรหัส PL-002 ที่ลิงก์หน้าโปรไฟล์ครับ",
-      "googleFlowPrompt": "A cinematic 4K shot of a clean modern desk setup at night with a wireless monitor light bar illuminating a mechanical keyboard, warm ambient desk lighting, smooth slow dolly-in."
+      "googleFlowPrompt": "[Model: Omni 1.2 Flash | Aspect Ratio: 9:16 Vertical | Resolution: 360p] A vertical 9:16 shot of a clean modern desk setup at night with a wireless monitor light bar illuminating a mechanical keyboard, warm ambient desk lighting, smooth slow vertical dolly-in."
     }
   }
 ]

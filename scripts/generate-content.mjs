@@ -31,7 +31,7 @@ function buildPrompt(product) {
     "facebookFirstComment": "ข้อความคอมเมนต์แรก พร้อมลิงก์ ${product.affiliateUrl}?sub_id1=fb&sub_id2=${product.id}",
     "instagramCaption": "แคปชัน Instagram สั้นกระชับ พร้อมแฮชแท็ก และบอกให้กดลิงก์หน้าโปรไฟล์ รหัส ${product.id}",
     "tiktokScript": "สคริปต์วิดีโอ 30 วินาที แบ่งช่วง [0-3 วิ Hook], [3-15 วิ ปัญหา+สินค้า], [15-25 วิ จุดเด่น], [25-30 วิ CTA]",
-    "googleFlowPrompt": "Detailed English cinematic video prompt for Google Flow (Veo) showcasing this product in aesthetic lifestyle lighting, 4k, smooth camera movement"
+    "googleFlowPrompt": "Video prompt for Omni 1.2 Flash (default model), vertical 9:16 aspect ratio, 360p resolution. Start with '[Model: Omni 1.2 Flash | Aspect Ratio: 9:16 Vertical | Resolution: 360p]' followed by a detailed English cinematic vertical lifestyle video prompt showcasing this product, smooth camera movement"
   }
 }`;
 }
