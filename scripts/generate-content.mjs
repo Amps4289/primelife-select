@@ -116,10 +116,12 @@ async function renderPostHtml(template, post) {
   const trackedUrl = `${post.affiliateUrl}${sep}sub_id1=web&sub_id2=${encodeURIComponent(post.id)}`;
   const prosList = (post.pros || []).map(item => `<li>${item}</li>`).join('');
 
+  const imgUrl = post.imageUrl.startsWith('http') ? post.imageUrl : `../${post.imageUrl}`;
+
   return template
     .replaceAll('{{TITLE}}', post.title)
     .replaceAll('{{SUMMARY}}', post.summary)
-    .replaceAll('{{IMAGE_URL}}', post.imageUrl)
+    .replaceAll('{{IMAGE_URL}}', imgUrl)
     .replaceAll('{{CATEGORY}}', post.category)
     .replaceAll('{{ID}}', post.id)
     .replaceAll('{{PUBLISHED_AT}}', post.publishedAt)

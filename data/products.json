@@ -31,5 +31,16 @@
     "affiliateUrl": "https://shope.ee/example-pl003",
     "imageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
     "status": "pending"
+  },
+  {
+    "id": "PL-004",
+    "slug": "eucerin-spotless-body-lotion",
+    "name": "Eucerin Spotless Brightening Skin Tone Perfecting Body Lotion (แพ็กเกจหลอดใหม่)",
+    "category": "บิวตี้ & สกินแคร์",
+    "price": 590,
+    "highlights": "มีสาร Patented Thiamidol ลดเลือนจุดด่างดำและปรับสีผิวให้สม่ำเสมอ, Licochalcone A + Hyaluron ช่วยปลอบประโลมและเติมความชุ่มชื้น, แพ็กเกจหลอดใหม่สูตรเดิม บีบใช้คุ้มพกพาสะดวก",
+    "affiliateUrl": "https://shope.ee/example-pl004",
+    "imageUrl": "assets/eucerin-spotless-body-lotion.png",
+    "status": "published"
   }
 ]
